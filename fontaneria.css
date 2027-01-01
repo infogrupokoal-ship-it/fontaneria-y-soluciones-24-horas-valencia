@@ -127,12 +127,12 @@
   .muestras figure{margin:0}.muestras img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
   .muestras figcaption{margin-top:8px;font-size:.94rem;line-height:1.4}
 
-  .turnos{color:#172944;background:#fff;border-radius:12px;overflow:hidden;text-align:left}
+  .turnos{color:#172944;background:#fff;border-radius:12px;overflow-x:auto;text-align:left}
   .turnos table{width:100%;border-collapse:collapse;font-size:clamp(.85rem,2vw,.98rem)}
   .turnos caption{font-weight:bold;text-align:left;padding:.8rem}
   .turnos th,.turnos td{background:#fff;text-align:left;color:#18324b;line-height:1.38;padding:.7rem;border-bottom:1px solid #dfe8ef;font-weight:400}
   .turnos thead th{background:#e8f2f7;font-weight:700}
-  .turnos td,.turnos th:last-child{white-space:nowrap;text-align:right;font-weight:700}
+  .turnos td,.turnos th:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
   .turnos p{font-size:.92rem;padding:1rem;margin:0;color:#324862}
 
   :root { --ink:#073c33; --dark:#102d2b; --primary:#075241; --light:#f6faf8; --gold:#ffd142; }
@@ -181,7 +181,13 @@
   .reading .review-banner p,.reading .review-banner h2 { color:white }
   .reading .more { margin-top:1rem }
   .sticky-mobile-bar { display:none }
-  .turnos th,.turnos td { overflow-wrap:normal; word-break:normal }
+  .turnos th,.turnos td { overflow-wrap:anywhere; word-break:normal }
+  .turnos td,.turnos th[scope="col"]:last-child { min-width:7.8em; overflow-wrap:normal }
+  .skip-main { position:absolute; top:.5rem; left:.5rem; z-index:1001; padding:.7rem 1rem; background:white; font-weight:700; border-radius:.4rem; transform:translateY(-160%) }
+  .skip-main:focus { transform:none }
+  footer a { display:inline-block; padding-block:.35rem }
+  .hero a:not(.btn) { display:inline-block; padding-block:.35rem }
+  html { scroll-padding-bottom:1rem }
   .turnos caption { color:var(--primary) }
   .muestras figure { min-width:0 }
   .guia-local { padding:1rem 0 2.4rem; max-width:none }
@@ -212,12 +218,19 @@
     .cta-group {margin:1rem 0;gap:.55rem}
     .container {padding:2rem 1rem}
     .pricing-header,.zones-box,.review-banner,.card {padding:1.15rem}
-    .turnos th,.turnos td {padding:.52rem;font-size:clamp(.78rem,3.55vw,.98rem)}
+    .turnos th,.turnos td {padding:.65rem .52rem;font-size:1rem}
+    html {scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
     .sticky-mobile-bar {display:flex;align-items:stretch;padding:.55rem .65rem calc(.55rem + env(safe-area-inset-bottom))}
     .sticky-mobile-bar a {font-size:.86rem;padding:.7rem .22rem;border-radius:8px;line-height:1.38;min-height:44px;display:grid;place-items:center}
   }
   @media(max-width:530px) {
     .btn {width:100%;min-height:46px}
+    .turnos th,.turnos td {padding:.65rem .4rem}
+    .turnos td,.turnos th[scope="col"]:last-child {min-width:0;width:42%}
+    .turnos td {overflow-wrap:anywhere}
+    .turnos table {table-layout:fixed}
+    .turnos thead th:first-child {width:58%}
+    footer a {padding-block:.55rem}
     .card-actions {gap:.45rem}
     .card-actions a {font-size:.82rem;padding:.58rem .68rem}
     .sticky-mobile-bar .sticky-call {flex:1.32}
