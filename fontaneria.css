@@ -196,6 +196,13 @@
   .zone-tag { background:transparent; color:var(--ink); padding:0; font-size:.96rem; border:0; font-weight:500; border-radius:0 }
   .zone-tag:not(:last-child)::after { content:"  /"; color:#548678; margin-left:.3em }
   .pricing-header p { margin-top:.75rem }
+  .hero .crumb { color:#b5eddb; justify-content:flex-start; gap:.3rem .6rem; font-size:.94rem; font-weight:600; line-height:1.45 }
+  .hero .crumb a { text-decoration:underline; text-underline-offset:.2em }
+  .crumb [aria-hidden] { color:var(--gold); font-size:1.25rem }
+  @media(min-width:961px) and (max-width:1060px) {
+    .mast nav { gap:.8rem }
+    .mast nav a { font-size:.9rem }
+  }
   @media(max-width:960px) {
     .numbers {display:none}
     .hero-inner {grid-template-columns:1.15fr 1fr}
@@ -224,6 +231,10 @@
     .sticky-mobile-bar a {font-size:.86rem;padding:.7rem .22rem;border-radius:8px;line-height:1.38;min-height:44px;display:grid;place-items:center}
   }
   @media(max-width:530px) {
+    .mast nav { justify-content:space-evenly; gap:.25rem .4rem }
+    .mast nav a { font-size:clamp(.8rem,3.8vw,.9rem); min-height:44px; display:flex; align-items:center }
+    .hero .crumb, .hero .crumb a:not(.btn) { font-size:.87rem }
+    .hero .crumb { column-gap:.45rem }
     .btn {width:100%;min-height:46px}
     .turnos th,.turnos td {padding:.65rem .4rem}
     .turnos td,.turnos th[scope="col"]:last-child {min-width:0;width:42%}
